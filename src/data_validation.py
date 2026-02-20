@@ -1,7 +1,7 @@
 import pandas as pd
 import logging
 import argparse
-from src.utils import load_config, setup_logger
+from src.utils import load_config, setup_logger, check_file_exists
 
 logger = setup_logger(__name__)
 
@@ -55,10 +55,14 @@ def validate_data(config_path='config.yaml'):
     data_path = config['data']['raw_path']
     logger.info(f"Reading data from {data_path}...")
 
+    if not check_file_exists(data_path):
+        logger.error(f"File not found: {data_path}")
+        raise FileNotFoundError(f"{data_path} not found")
+
     try:
         df = pd.read_csv(data_path)
-    except FileNotFoundError:
-        logger.error(f"File not found: {data_path}")
+    except Exception as e:
+        logger.error(f"Error reading data: {e}")
         raise
 
     logger.info(f"Data loaded. Shape: {df.shape}")

@@ -3,7 +3,7 @@ import numpy as np
 import logging
 import argparse
 import os
-from src.utils import load_config, setup_logger
+from src.utils import load_config, setup_logger, ensure_directory
 
 logger = setup_logger(__name__)
 
@@ -98,7 +98,7 @@ def simulate_data(config_path='config.yaml'):
     final_df = pd.concat(all_data, ignore_index=True)
 
     # Save to CSV
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    ensure_directory(output_path)
     final_df.to_csv(output_path, index=False)
     logger.info(f"Data saved to {output_path}. Shape: {final_df.shape}")
 

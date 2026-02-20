@@ -9,7 +9,7 @@ from src.simulate_data import simulate_data
 from src.data_validation import validate_data
 from src.feature_engineering import run_feature_engineering
 from src.train import train_and_evaluate
-from src.utils import setup_logger, load_config
+from src.utils import setup_logger, load_config, check_file_exists
 import pandas as pd
 
 logger = setup_logger(__name__)
@@ -40,7 +40,7 @@ def run_pipeline(config_path='config.yaml'):
     config = load_config(config_path)
     processed_path = config['data']['processed_path']
 
-    if os.path.exists(processed_path):
+    if check_file_exists(processed_path):
         df = pd.read_csv(processed_path)
         train_and_evaluate(df, config_path)
     else:
