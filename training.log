@@ -1,0 +1,53 @@
+Importing plotly failed. Interactive plots will not work.
+2026-02-20 05:48:26,471 - __main__ - INFO - Starting Training Pipeline...
+2026-02-20 05:48:26,472 - __main__ - INFO - Step 1: Simulating Data
+2026-02-20 05:48:26,472 - src.simulate_data - INFO - Loading configuration...
+2026-02-20 05:48:26,478 - src.simulate_data - INFO - Generating data for 2 products from 2021-01-01 to 2023-12-31...
+2026-02-20 05:48:26,495 - src.simulate_data - INFO - Data saved to data/raw/sales_data.csv. Shape: (2190, 3)
+2026-02-20 05:48:26,495 - __main__ - INFO - Step 1.5: Validating Data
+2026-02-20 05:48:26,495 - src.data_validation - INFO - Loading configuration...
+2026-02-20 05:48:26,501 - src.data_validation - INFO - Reading data from data/raw/sales_data.csv...
+2026-02-20 05:48:26,504 - src.data_validation - INFO - Data loaded. Shape: (2190, 3)
+2026-02-20 05:48:26,504 - src.data_validation - INFO - Schema validation passed.
+2026-02-20 05:48:26,505 - src.data_validation - INFO - No missing values found.
+2026-02-20 05:48:26,506 - src.data_validation - INFO - No negative sales found.
+2026-02-20 05:48:26,514 - src.data_validation - INFO - Date continuity check passed.
+2026-02-20 05:48:26,514 - src.data_validation - INFO - Data validation completed successfully.
+2026-02-20 05:48:26,514 - __main__ - INFO - Step 2: Feature Engineering
+2026-02-20 05:48:26,520 - src.feature_engineering - INFO - Reading raw data from data/raw/sales_data.csv...
+2026-02-20 05:48:26,596 - src.feature_engineering - INFO - Processed data saved to data/processed/sales_features.csv. Shape: (2130, 16)
+2026-02-20 05:48:26,596 - __main__ - INFO - Step 3: Model Training & Evaluation
+/home/jules/.pyenv/versions/3.12.12/lib/python3.12/site-packages/mlflow/tracking/_tracking_service/utils.py:178: FutureWarning: The filesystem tracking backend (e.g., './mlruns') will be deprecated in February 2026. Consider transitioning to a database backend (e.g., 'sqlite:///mlflow.db') to take advantage of the latest MLflow features. See https://github.com/mlflow/mlflow/issues/18534 for more details and migration guidance. For migrating existing data, https://github.com/mlflow/mlflow-export-import can be used.
+  return FileStore(store_uri, store_uri)
+2026-02-20 05:48:26,637 - src.train - INFO - Starting experiment: retail_forecasting_v1
+2026-02-20 05:48:26,734 - src.train - INFO - Training naive...
+2026-02-20 05:48:26,763 - src.train - INFO - naive CV mae: 5.9780
+2026-02-20 05:48:26,765 - src.train - INFO - naive CV rmse: 7.8956
+2026-02-20 05:48:26,767 - src.train - INFO - naive CV mape: 0.3658
+2026-02-20 05:48:26,789 - src.train - INFO - Training prophet...
+05:48:26 - cmdstanpy - INFO - Chain [1] start processing
+05:48:27 - cmdstanpy - INFO - Chain [1] done processing
+05:48:27 - cmdstanpy - INFO - Chain [1] start processing
+05:48:27 - cmdstanpy - INFO - Chain [1] done processing
+05:48:27 - cmdstanpy - INFO - Chain [1] start processing
+05:48:27 - cmdstanpy - INFO - Chain [1] done processing
+05:48:27 - cmdstanpy - INFO - Chain [1] start processing
+05:48:27 - cmdstanpy - INFO - Chain [1] done processing
+05:48:28 - cmdstanpy - INFO - Chain [1] start processing
+05:48:28 - cmdstanpy - INFO - Chain [1] done processing
+05:48:28 - cmdstanpy - INFO - Chain [1] start processing
+05:48:28 - cmdstanpy - INFO - Chain [1] done processing
+2026-02-20 05:48:28,565 - src.train - INFO - prophet CV mae: 4.1060
+2026-02-20 05:48:28,567 - src.train - INFO - prophet CV rmse: 5.6144
+2026-02-20 05:48:28,568 - src.train - INFO - prophet CV mape: 0.3155
+05:48:28 - cmdstanpy - INFO - Chain [1] start processing
+05:48:28 - cmdstanpy - INFO - Chain [1] done processing
+05:48:28 - cmdstanpy - INFO - Chain [1] start processing
+05:48:29 - cmdstanpy - INFO - Chain [1] done processing
+2026-02-20 05:48:29,040 - src.train - INFO - Training xgboost...
+2026-02-20 05:48:29,484 - src.train - INFO - xgboost CV mae: 4.6927
+2026-02-20 05:48:29,486 - src.train - INFO - xgboost CV rmse: 6.2289
+2026-02-20 05:48:29,487 - src.train - INFO - xgboost CV mape: 0.3348
+2026-02-20 05:48:29,632 - src.train - INFO - Best model: prophet with rmse: 5.6144
+2026-02-20 05:48:29,633 - src.train - INFO - Tagged run 5657a52ba9ed422987b649a8ecfba2ed as best model.
+2026-02-20 05:48:29,634 - __main__ - INFO - Pipeline completed successfully.

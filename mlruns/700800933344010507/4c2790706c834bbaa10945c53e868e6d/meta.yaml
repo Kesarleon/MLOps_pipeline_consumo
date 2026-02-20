@@ -1,0 +1,14 @@
+artifact_uri: /app/mlruns/700800933344010507/4c2790706c834bbaa10945c53e868e6d/artifacts
+end_time: 1771565955994
+entry_point_name: ''
+experiment_id: '700800933344010507'
+lifecycle_stage: active
+run_id: 4c2790706c834bbaa10945c53e868e6d
+run_name: xgboost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1771565955461
+status: 3
+tags: []
+user_id: jules

@@ -1,0 +1,14 @@
+artifact_uri: /app/mlruns/700800933344010507/ebace226d1294f0daf29b0a9241fb473/artifacts
+end_time: 1771565923030
+entry_point_name: ''
+experiment_id: '700800933344010507'
+lifecycle_stage: active
+run_id: ebace226d1294f0daf29b0a9241fb473
+run_name: prophet
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1771565920836
+status: 3
+tags: []
+user_id: jules

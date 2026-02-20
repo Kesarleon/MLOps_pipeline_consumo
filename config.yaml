@@ -1,0 +1,57 @@
+# Configuration file for Forecasting MLOps Course
+
+data:
+  simulation:
+    start_date: '2021-01-01'
+    end_date: '2023-12-31'
+    n_products: 2
+    seed: 42
+    anomaly_fraction: 0.01
+    trend_slope: 0.001
+  raw_path: 'data/raw/sales_data.csv'
+  processed_path: 'data/processed/sales_features.csv'
+
+feature_engineering:
+  target_col: 'sales'
+  date_col: 'date'
+  id_cols: ['product_id']
+  lags: [7, 14, 28]  # Daily lags
+  rolling_windows: [7, 30]  # Rolling means
+  categorical_cols: ['product_id']
+
+models:
+  metrics: ['mae', 'rmse', 'mape']
+  test_size_days: 30
+  cv_folds: 3
+  cv_gap: 0 # gap between train/test in CV
+
+  naive:
+    enabled: true
+    strategy: 'last_year' # or 'last_week'
+
+  prophet:
+    enabled: true
+    params:
+      seasonality_mode: 'multiplicative'
+      yearly_seasonality: true
+      weekly_seasonality: true
+      daily_seasonality: false
+
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.1
+      objective: 'reg:squarederror'
+
+mlflow:
+  experiment_name: 'retail_forecasting_v1'
+  tracking_uri: 'mlruns' # Local tracking for simplicity
+  model_registry: 'models'
+
+inference:
+  horizon_days: 30
+  output_path: 'predictions/forecast_results.csv'
+  monitoring_threshold_mape: 0.20
+  drift_metric: 'psi' # Population Stability Index

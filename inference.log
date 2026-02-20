@@ -1,0 +1,15 @@
+2026-02-20 05:44:01,842 - __main__ - INFO - Starting Batch Inference Pipeline...
+2026-02-20 05:44:01,842 - __main__ - INFO - Step 1: Generating Predictions
+/home/jules/.pyenv/versions/3.12.12/lib/python3.12/site-packages/mlflow/tracking/_tracking_service/utils.py:178: FutureWarning: The filesystem tracking backend (e.g., './mlruns') will be deprecated in February 2026. Consider transitioning to a database backend (e.g., 'sqlite:///mlflow.db') to take advantage of the latest MLflow features. See https://github.com/mlflow/mlflow/issues/18534 for more details and migration guidance. For migrating existing data, https://github.com/mlflow/mlflow-export-import can be used.
+  return FileStore(store_uri, store_uri)
+2026-02-20 05:44:01,875 - src.predict - INFO - Found best run: e8f6cf5b5cc04295875e83e9a0abb3d1 (Model: prophet)
+Downloading artifacts:   0%|          | 0/1 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 1161.54it/s]Downloading artifacts: 100%|██████████| 1/1 [00:00<00:00, 949.80it/s]
+2026-02-20 05:44:01,887 - src.predict - INFO - Loading model from /app/prophet_model.pkl
+Importing plotly failed. Interactive plots will not work.
+2026-02-20 05:44:03,877 - src.predict - INFO - Predictions saved to predictions/forecast_results.csv
+2026-02-20 05:44:03,877 - __main__ - INFO - Step 2: Monitoring & Drift Detection
+2026-02-20 05:44:03,888 - src.monitoring - INFO - Calculating PSI...
+2026-02-20 05:44:03,889 - src.monitoring - INFO - PSI Value: 4.8899
+2026-02-20 05:44:03,889 - src.monitoring - ERROR - Drift Detected! PSI: 4.8899
+2026-02-20 05:44:03,889 - __main__ - INFO - Monitoring Status: Severe Drift
+2026-02-20 05:44:03,889 - __main__ - INFO - Inference Pipeline completed successfully.
