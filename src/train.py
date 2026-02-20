@@ -5,7 +5,7 @@ import mlflow.sklearn
 import argparse
 import joblib
 import os
-from src.utils import load_config, setup_logger
+from src.utils import load_config, setup_logger, check_file_exists
 from src.model_selection import get_time_series_splits
 from src.models import NaiveModel, ProphetWrapper, XGBoostWrapper
 from src.evaluate import evaluate_metrics
@@ -134,7 +134,7 @@ if __name__ == "__main__":
     config = load_config(args.config)
     processed_path = config['data']['processed_path']
 
-    if not os.path.exists(processed_path):
+    if not check_file_exists(processed_path):
         logger.error(f"Processed data not found at {processed_path}. Run feature engineering first.")
         exit(1)
 

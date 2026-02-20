@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 import argparse
 import os
-from src.utils import load_config, setup_logger
+from src.utils import load_config, setup_logger, ensure_directory, check_file_exists
 
 logger = setup_logger(__name__)
 
@@ -82,16 +82,20 @@ def run_feature_engineering(config_path='config.yaml'):
     processed_path = config['data']['processed_path']
 
     logger.info(f"Reading raw data from {raw_path}...")
+    if not check_file_exists(raw_path):
+        logger.error(f"File not found: {raw_path}")
+        return
+
     try:
         df = pd.read_csv(raw_path)
-    except FileNotFoundError:
-        logger.error(f"File not found: {raw_path}")
+    except Exception as e:
+        logger.error(f"Error reading file: {e}")
         return
 
     fe = FeatureEngineer(config)
     df_processed = fe.run(df, drop_na=True)
 
-    os.makedirs(os.path.dirname(processed_path), exist_ok=True)
+    ensure_directory(processed_path)
     df_processed.to_csv(processed_path, index=False)
     logger.info(f"Processed data saved to {processed_path}. Shape: {df_processed.shape}")
 
